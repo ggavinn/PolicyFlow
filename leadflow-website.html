@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PolicyFlow — Exclusive Meta Lead Generation for Life Insurance Agents</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=DM+Sans:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0B1B3A;
+  --ink-soft:#13264D;
+  --ice:#F4F7FF;
+  --blue:#2E6BFF;
+  --blue-deep:#1C49C2;
+  --violet:#7B5CFF;
+  --gold:#FFB94A;
+  --green:#2ED98A;
+  --text-dim:rgba(244,247,255,.62);
+  --card:rgba(255,255,255,.05);
+  --line:rgba(255,255,255,.10);
+  --display:'Bricolage Grotesque',sans-serif;
+  --body:'DM Sans',sans-serif;
+  --mono:'IBM Plex Mono',monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);background:var(--ink);color:var(--ice);overflow-x:hidden;line-height:1.6}
+::selection{background:var(--blue);color:#fff}
+
+/* ---------- ambient background ---------- */
+.orb{position:fixed;border-radius:50%;filter:blur(110px);opacity:.35;pointer-events:none;z-index:0}
+.orb-1{width:560px;height:560px;background:var(--blue);top:-180px;right:-120px;animation:drift1 18s ease-in-out infinite alternate}
+.orb-2{width:480px;height:480px;background:var(--violet);bottom:-200px;left:-160px;animation:drift2 22s ease-in-out infinite alternate}
+@keyframes drift1{from{transform:translate(0,0) scale(1)}to{transform:translate(-90px,70px) scale(1.15)}}
+@keyframes drift2{from{transform:translate(0,0) scale(1)}to{transform:translate(80px,-60px) scale(1.1)}}
+
+main,header,footer{position:relative;z-index:1}
+
+/* ---------- nav ---------- */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;
+  padding:18px 5vw;backdrop-filter:blur(14px);background:rgba(11,27,58,.65);border-bottom:1px solid var(--line);
+  transform:translateY(-100%);animation:navIn .7s .2s cubic-bezier(.22,1,.36,1) forwards}
+@keyframes navIn{to{transform:translateY(0)}}
+.logo{font-family:var(--display);font-weight:800;font-size:1.3rem;letter-spacing:-.02em;display:flex;align-items:center;gap:9px;text-decoration:none;color:var(--ice)}
+.logo-dot{width:11px;height:11px;border-radius:50%;background:var(--green);box-shadow:0 0 0 0 rgba(46,217,138,.6);animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(46,217,138,.55)}70%{box-shadow:0 0 0 12px rgba(46,217,138,0)}100%{box-shadow:0 0 0 0 rgba(46,217,138,0)}}
+.nav-links{display:flex;gap:30px;align-items:center}
+.nav-links a{color:var(--text-dim);text-decoration:none;font-size:.95rem;font-weight:500;transition:color .25s}
+.nav-links a:hover{color:var(--ice)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 26px;border-radius:99px;font-weight:700;font-size:.97rem;
+  text-decoration:none;cursor:pointer;border:none;font-family:var(--body);transition:transform .25s cubic-bezier(.22,1,.36,1),box-shadow .25s}
+.btn-primary{background:linear-gradient(120deg,var(--blue),var(--violet));color:#fff;box-shadow:0 8px 26px rgba(46,107,255,.35)}
+.btn-primary:hover{transform:translateY(-3px) scale(1.02);box-shadow:0 14px 36px rgba(46,107,255,.5)}
+.btn-gold{background:var(--gold);color:var(--ink);box-shadow:0 8px 26px rgba(255,185,74,.3)}
+.btn-gold:hover{transform:translateY(-3px) scale(1.02);box-shadow:0 14px 36px rgba(255,185,74,.45)}
+.btn-ghost{background:transparent;color:var(--ice);border:1px solid var(--line)}
+.btn-ghost:hover{border-color:var(--blue);transform:translateY(-3px)}
+
+/* ---------- hero ---------- */
+.hero{min-height:100vh;display:grid;grid-template-columns:1.05fr .95fr;gap:60px;align-items:center;padding:140px 5vw 80px}
+.eyebrow{font-family:var(--mono);font-size:.8rem;letter-spacing:.18em;text-transform:uppercase;color:var(--green);
+  display:inline-flex;align-items:center;gap:8px;margin-bottom:22px;opacity:0;animation:rise .8s .35s forwards}
+.eyebrow::before{content:'';width:26px;height:1px;background:var(--green)}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(2.5rem,5.2vw,4.4rem);line-height:1.04;letter-spacing:-.03em}
+h1 .word{display:inline-block;opacity:0;transform:translateY(34px);animation:rise .85s cubic-bezier(.22,1,.36,1) forwards}
+h1 .grad{background:linear-gradient(110deg,var(--blue) 0%,var(--violet) 55%,var(--gold) 110%);background-size:200% 100%;
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:rise .85s cubic-bezier(.22,1,.36,1) forwards,shimmer 5s 1.4s linear infinite}
+@keyframes shimmer{0%{background-position:0% 0}50%{background-position:100% 0}100%{background-position:0% 0}}
+@keyframes rise{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:translateY(0)}}
+.hero p.lead{margin:26px 0 36px;font-size:1.15rem;color:var(--text-dim);max-width:520px;opacity:0;animation:rise .8s 1s forwards}
+.hero-ctas{display:flex;gap:16px;flex-wrap:wrap;opacity:0;animation:rise .8s 1.15s forwards}
+.hero-note{margin-top:18px;font-size:.85rem;color:var(--text-dim);font-family:var(--mono);opacity:0;animation:rise .8s 1.3s forwards}
+
+/* ---------- live lead feed (signature) ---------- */
+.feed-wrap{opacity:0;animation:rise 1s 1.2s forwards}
+.feed{position:relative;background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02));
+  border:1px solid var(--line);border-radius:24px;padding:26px;backdrop-filter:blur(8px);box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.feed-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.feed-title{font-family:var(--mono);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--text-dim);display:flex;align-items:center;gap:8px}
+.live-dot{width:8px;height:8px;border-radius:50%;background:var(--green);animation:pulse 1.6s infinite}
+.feed-count{font-family:var(--mono);font-size:.8rem;color:var(--green)}
+.lead-list{display:flex;flex-direction:column;gap:12px;height:380px;overflow:hidden;position:relative}
+.lead-list::after{content:'';position:absolute;bottom:0;left:0;right:0;height:90px;background:linear-gradient(to top,rgba(11,27,58,.95),transparent);pointer-events:none}
+.lead-card{display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.045);border:1px solid var(--line);
+  border-radius:16px;padding:14px 16px;transform-origin:top;animation:cardIn .6s cubic-bezier(.22,1,.36,1)}
+@keyframes cardIn{from{opacity:0;transform:translateY(-26px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
+.avatar{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:.9rem;flex-shrink:0;color:#fff}
+.lead-info{flex:1;min-width:0}
+.lead-name{font-weight:700;font-size:.95rem}
+.lead-meta{font-size:.78rem;color:var(--text-dim);font-family:var(--mono);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lead-tag{font-family:var(--mono);font-size:.7rem;padding:5px 10px;border-radius:99px;background:rgba(46,217,138,.12);color:var(--green);border:1px solid rgba(46,217,138,.3);flex-shrink:0}
+
+/* ---------- sections ---------- */
+section{padding:110px 5vw}
+.section-head{max-width:720px;margin:0 auto 64px;text-align:center}
+h2{font-family:var(--display);font-weight:800;font-size:clamp(1.9rem,3.6vw,2.9rem);letter-spacing:-.025em;line-height:1.12}
+.section-head p{margin-top:16px;color:var(--text-dim);font-size:1.08rem}
+
+/* reveal on scroll */
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .8s cubic-bezier(.22,1,.36,1),transform .8s cubic-bezier(.22,1,.36,1)}
+.reveal.in{opacity:1;transform:translateY(0)}
+
+/* ---------- stats ---------- */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:20px;overflow:hidden;max-width:1100px;margin:0 auto}
+.stat{background:var(--ink-soft);padding:38px 24px;text-align:center;transition:background .3s}
+.stat:hover{background:#182f5e}
+.stat-num{font-family:var(--display);font-weight:800;font-size:2.6rem;letter-spacing:-.03em;color:#fff}
+.stat-num span.unit{color:var(--blue);font-size:1.6rem}
+.stat-label{margin-top:6px;font-size:.85rem;color:var(--text-dim);font-family:var(--mono)}
+
+/* ---------- steps ---------- */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;max-width:1100px;margin:0 auto}
+.step{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:36px 30px;position:relative;overflow:hidden;
+  transition:transform .35s cubic-bezier(.22,1,.36,1),border-color .35s}
+.step:hover{transform:translateY(-8px);border-color:rgba(46,107,255,.5)}
+.step::before{content:'';position:absolute;inset:0;background:radial-gradient(380px at var(--mx,50%) var(--my,0%),rgba(46,107,255,.14),transparent 70%);opacity:0;transition:opacity .35s}
+.step:hover::before{opacity:1}
+.step-num{font-family:var(--mono);font-size:.78rem;color:var(--blue);letter-spacing:.16em;margin-bottom:18px}
+.step h3{font-family:var(--display);font-weight:700;font-size:1.35rem;margin-bottom:12px;letter-spacing:-.01em}
+.step p{color:var(--text-dim);font-size:.97rem}
+.reveal.d1{transition-delay:.1s}.reveal.d2{transition-delay:.22s}.reveal.d3{transition-delay:.34s}
+
+/* ---------- deliverables ---------- */
+.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;max-width:1100px;margin:0 auto}
+.feature{display:flex;gap:18px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px;transition:transform .3s,border-color .3s}
+.feature:hover{transform:translateY(-5px);border-color:rgba(123,92,255,.5)}
+.feature-icon{width:48px;height:48px;border-radius:14px;flex-shrink:0;display:grid;place-items:center;font-size:1.3rem;background:linear-gradient(140deg,rgba(46,107,255,.25),rgba(123,92,255,.25));border:1px solid rgba(123,92,255,.3)}
+.feature h3{font-family:var(--display);font-size:1.12rem;font-weight:700;margin-bottom:6px}
+.feature p{color:var(--text-dim);font-size:.93rem}
+
+/* ---------- pricing ---------- */
+.pricing{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;max-width:1140px;margin:0 auto;align-items:stretch}
+.plan{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:40px 32px;display:flex;flex-direction:column;
+  transition:transform .4s cubic-bezier(.22,1,.36,1),box-shadow .4s,border-color .4s}
+.plan:hover{transform:translateY(-10px);box-shadow:0 30px 70px rgba(0,0,0,.4)}
+.plan.featured{background:linear-gradient(165deg,rgba(46,107,255,.18),rgba(123,92,255,.10));border-color:rgba(46,107,255,.55);position:relative;transform:scale(1.03)}
+.plan.featured:hover{transform:scale(1.03) translateY(-10px)}
+.plan-badge{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--gold);color:var(--ink);
+  font-family:var(--mono);font-size:.7rem;letter-spacing:.12em;font-weight:500;padding:6px 16px;border-radius:99px;text-transform:uppercase;white-space:nowrap}
+.plan-name{font-family:var(--mono);font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;color:var(--text-dim)}
+.plan-price{font-family:var(--display);font-weight:800;font-size:3rem;letter-spacing:-.03em;margin:14px 0 4px}
+.plan-price small{font-size:1rem;font-weight:400;color:var(--text-dim);font-family:var(--body)}
+.plan-desc{color:var(--text-dim);font-size:.92rem;margin-bottom:26px}
+.plan ul{list-style:none;display:flex;flex-direction:column;gap:13px;margin-bottom:34px;flex:1}
+.plan li{display:flex;gap:11px;font-size:.94rem;align-items:flex-start}
+.plan li::before{content:'✓';color:var(--green);font-weight:700;flex-shrink:0}
+.plan .btn{justify-content:center}
+
+/* ---------- testimonials ---------- */
+.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;max-width:1100px;margin:0 auto}
+.quote{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:32px;transition:transform .3s,border-color .3s}
+.quote:hover{transform:translateY(-6px);border-color:rgba(255,185,74,.45)}
+.quote-stars{color:var(--gold);letter-spacing:3px;margin-bottom:16px}
+.quote p{font-size:.98rem;color:rgba(244,247,255,.85);margin-bottom:22px}
+.quote-who{display:flex;align-items:center;gap:12px}
+.quote-who .avatar{width:40px;height:40px;font-size:.85rem}
+.quote-name{font-weight:700;font-size:.92rem}
+.quote-role{font-size:.78rem;color:var(--text-dim);font-family:var(--mono)}
+
+/* ---------- FAQ ---------- */
+.faq{max-width:760px;margin:0 auto}
+.faq-item{border-bottom:1px solid var(--line)}
+.faq-q{width:100%;background:none;border:none;color:var(--ice);font-family:var(--display);font-weight:700;font-size:1.1rem;
+  text-align:left;padding:24px 0;display:flex;justify-content:space-between;align-items:center;cursor:pointer;letter-spacing:-.01em}
+.faq-q .chev{transition:transform .35s cubic-bezier(.22,1,.36,1);color:var(--blue);font-size:1.3rem;font-weight:400}
+.faq-item.open .chev{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .45s cubic-bezier(.22,1,.36,1)}
+.faq-a p{color:var(--text-dim);padding:0 0 24px;font-size:.97rem;max-width:640px}
+
+/* ---------- CTA / contact ---------- */
+.cta-band{max-width:1100px;margin:0 auto;background:linear-gradient(135deg,var(--blue-deep),var(--violet));border-radius:30px;
+  padding:70px 8%;text-align:center;position:relative;overflow:hidden}
+.cta-band::before{content:'';position:absolute;width:420px;height:420px;border-radius:50%;background:rgba(255,255,255,.14);
+  filter:blur(70px);top:-200px;right:-120px;animation:drift1 14s ease-in-out infinite alternate}
+.cta-band h2{position:relative}
+.cta-band p{position:relative;margin:16px auto 34px;max-width:520px;color:rgba(255,255,255,.85)}
+.cta-form{position:relative;display:flex;gap:12px;max-width:520px;margin:0 auto;flex-wrap:wrap;justify-content:center}
+.cta-form input{flex:1;min-width:240px;padding:15px 22px;border-radius:99px;border:1px solid rgba(255,255,255,.35);
+  background:rgba(255,255,255,.12);color:#fff;font-family:var(--body);font-size:.97rem;outline:none;transition:border-color .25s,background .25s}
+.cta-form input::placeholder{color:rgba(255,255,255,.65)}
+.cta-form input:focus{border-color:#fff;background:rgba(255,255,255,.2)}
+.cta-thanks{position:relative;display:none;font-family:var(--mono);color:#fff;font-size:1rem;margin-top:8px}
+
+/* ---------- footer ---------- */
+footer{border-top:1px solid var(--line);padding:46px 5vw;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:18px}
+footer p{color:var(--text-dim);font-size:.85rem;font-family:var(--mono)}
+.foot-links{display:flex;gap:24px}
+.foot-links a{color:var(--text-dim);text-decoration:none;font-size:.88rem;transition:color .25s}
+.foot-links a:hover{color:var(--ice)}
+
+/* focus visibility */
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+/* ---------- responsive ---------- */
+@media(max-width:980px){
+  .hero{grid-template-columns:1fr;padding-top:120px;gap:48px}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .steps,.quotes,.pricing{grid-template-columns:1fr}
+  .grid-2{grid-template-columns:1fr}
+  .plan.featured{transform:none}
+  .plan.featured:hover{transform:translateY(-10px)}
+  .nav-links{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+  .reveal{opacity:1;transform:none}
+  h1 .word,.eyebrow,.hero p.lead,.hero-ctas,.hero-note,.feed-wrap{opacity:1;transform:none}
+  nav{transform:none}
+}
+</style>
+</head>
+<body>
+
+<div class="orb orb-1"></div>
+<div class="orb orb-2"></div>
+
+<nav>
+  <a class="logo" href="#top"><span class="logo-dot"></span>PolicyFlow</a>
+  <div class="nav-links">
+    <a href="#how">How it works</a>
+    <a href="#deliver">What you get</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#faq">FAQ</a>
+  </div>
+  <a class="btn btn-primary" href="#book">Book a strategy call</a>
+</nav>
+
+<main id="top">
+
+<!-- ================= HERO ================= -->
+<header class="hero">
+  <div>
+    <span class="eyebrow">Meta ads · built by an agent, for agents</span>
+    <h1>
+      <span class="word" style="animation-delay:.45s">Exclusive</span>
+      <span class="word" style="animation-delay:.55s">life</span>
+      <span class="word" style="animation-delay:.65s">insurance</span>
+      <span class="word" style="animation-delay:.75s">leads,</span><br>
+      <span class="grad" style="animation-delay:.9s">delivered&nbsp;daily.</span>
+    </h1>
+    <p class="lead">I run Facebook &amp; Instagram lead generation campaigns that put real, exclusive prospects in your inbox — people actively asking about coverage. No shared leads. No aged lists. Just your pipeline, filling up.</p>
+    <div class="hero-ctas">
+      <a class="btn btn-gold" href="#book">Start my campaign</a>
+      <a class="btn btn-ghost" href="#how">See how it works</a>
+    </div>
+    <p class="hero-note">// avg cost-per-lead $9–$18 · leads delivered in real time</p>
+  </div>
+
+  <div class="feed-wrap">
+    <div class="feed">
+      <div class="feed-head">
+        <span class="feed-title"><span class="live-dot"></span>Live lead feed</span>
+        <span class="feed-count" id="feedCount">+0 today</span>
+      </div>
+      <div class="lead-list" id="leadList"></div>
+    </div>
+  </div>
+</header>
+
+<!-- ================= STATS ================= -->
+<section style="padding-top:30px">
+  <div class="stats reveal">
+    <div class="stat"><div class="stat-num"><span class="count" data-target="12400">0</span><span class="unit">+</span></div><div class="stat-label">leads generated</div></div>
+    <div class="stat"><div class="stat-num">$<span class="count" data-target="11">0</span><span class="unit">avg</span></div><div class="stat-label">cost per lead</div></div>
+    <div class="stat"><div class="stat-num"><span class="count" data-target="97">0</span><span class="unit">%</span></div><div class="stat-label">exclusive to one agent</div></div>
+    <div class="stat"><div class="stat-num"><span class="count" data-target="48">0</span><span class="unit">hr</span></div><div class="stat-label">to launch your campaign</div></div>
+  </div>
+</section>
+
+<!-- ================= HOW IT WORKS ================= -->
+<section id="how">
+  <div class="section-head reveal">
+    <h2>From ad spend to appointments in three steps</h2>
+    <p>A campaign launch is a sequence — here's exactly what happens after you sign on.</p>
+  </div>
+  <div class="steps">
+    <div class="step reveal d1">
+      <div class="step-num">STEP 01 — DAY 1</div>
+      <h3>We build your offer</h3>
+      <p>A 30-minute onboarding call to lock in your target market — final expense, mortgage protection, IUL, or term. I write the ad copy and design creatives around your licensing states and ideal client.</p>
+    </div>
+    <div class="step reveal d2">
+      <div class="step-num">STEP 02 — DAY 2–3</div>
+      <h3>Campaign goes live on Meta</h3>
+      <p>Your ads launch across Facebook and Instagram with instant lead forms that pre-qualify prospects: age, state, beneficiary, and coverage interest — before they ever reach you.</p>
+    </div>
+    <div class="step reveal d3">
+      <div class="step-num">STEP 03 — ONGOING</div>
+      <h3>Leads hit your phone in real time</h3>
+      <p>Every lead routes instantly to your CRM, Google Sheet, or text message. I monitor cost-per-lead daily and rotate creatives weekly so performance never goes stale.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= DELIVERABLES ================= -->
+<section id="deliver" style="padding-top:40px">
+  <div class="section-head reveal">
+    <h2>Everything your campaign includes</h2>
+    <p>You sell policies. I handle every piece of the marketing machine.</p>
+  </div>
+  <div class="grid-2">
+    <div class="feature reveal d1"><div class="feature-icon">🎯</div><div><h3>Custom audience targeting</h3><p>Geo-targeted to your licensed states, filtered by age band and income signals that match your product line.</p></div></div>
+    <div class="feature reveal d2"><div class="feature-icon">✍️</div><div><h3>Ad copy &amp; creative design</h3><p>Compliance-conscious copywriting and scroll-stopping creatives, refreshed weekly to fight ad fatigue.</p></div></div>
+    <div class="feature reveal d1"><div class="feature-icon">⚡</div><div><h3>Instant lead delivery</h3><p>Leads pushed to your CRM, spreadsheet, or SMS the second the form is submitted — speed-to-lead wins deals.</p></div></div>
+    <div class="feature reveal d2"><div class="feature-icon">🔒</div><div><h3>100% exclusive leads</h3><p>Your leads are never resold or shared. One lead, one agent — you.</p></div></div>
+    <div class="feature reveal d1"><div class="feature-icon">📊</div><div><h3>Weekly performance reports</h3><p>Plain-English reporting: spend, cost per lead, lead volume, and what's being optimized next.</p></div></div>
+    <div class="feature reveal d2"><div class="feature-icon">📞</div><div><h3>Follow-up scripts included</h3><p>Proven call and text scripts for contacting Meta leads, so more conversations turn into appointments.</p></div></div>
+  </div>
+</section>
+
+<!-- ================= PRICING ================= -->
+<section id="pricing">
+  <div class="section-head reveal">
+    <h2>Pick your campaign package</h2>
+    <p>Management fee only — your ad spend goes straight to Meta and stays in your control.</p>
+  </div>
+  <div class="pricing">
+    <div class="plan reveal d1">
+      <span class="plan-name">Starter</span>
+      <div class="plan-price">$497<small>/mo</small></div>
+      <p class="plan-desc">For agents testing Meta leads for the first time.</p>
+      <ul>
+        <li>1 campaign, 1 state</li>
+        <li>Ad copy + 3 creatives</li>
+        <li>Recommended ad spend: $500–$1,000/mo</li>
+        <li>Leads to email + Google Sheet</li>
+        <li>Monthly performance report</li>
+      </ul>
+      <a class="btn btn-ghost" href="#book">Start with Starter</a>
+    </div>
+    <div class="plan featured reveal d2">
+      <span class="plan-badge">Most popular</span>
+      <span class="plan-name">Producer</span>
+      <div class="plan-price">$897<small>/mo</small></div>
+      <p class="plan-desc">For full-time agents who need consistent daily lead flow.</p>
+      <ul>
+        <li>Up to 3 campaigns, multi-state</li>
+        <li>Weekly creative rotation</li>
+        <li>Recommended ad spend: $1,500–$3,000/mo</li>
+        <li>Real-time CRM + SMS lead delivery</li>
+        <li>Follow-up script library</li>
+        <li>Weekly reports + monthly strategy call</li>
+      </ul>
+      <a class="btn btn-gold" href="#book">Start with Producer</a>
+    </div>
+    <div class="plan reveal d3">
+      <span class="plan-name">Agency</span>
+      <div class="plan-price">$1,997<small>/mo</small></div>
+      <p class="plan-desc">For agency owners feeding leads to a team of agents.</p>
+      <ul>
+        <li>Unlimited campaigns &amp; states</li>
+        <li>Lead routing across your whole team</li>
+        <li>Recommended ad spend: $5,000+/mo</li>
+        <li>Custom landing pages + A/B testing</li>
+        <li>Dedicated weekly optimization calls</li>
+        <li>Team training on lead follow-up</li>
+      </ul>
+      <a class="btn btn-ghost" href="#book">Start with Agency</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TESTIMONIALS ================= -->
+<section style="padding-top:40px">
+  <div class="section-head reveal">
+    <h2>Agents who stopped buying shared leads</h2>
+    <p>Sample testimonials — replace these with your real client results.</p>
+  </div>
+  <div class="quotes">
+    <div class="quote reveal d1">
+      <div class="quote-stars">★★★★★</div>
+      <p>"I was burning money on aged leads that five other agents had already called. First month with my own campaign I wrote 9 policies off 62 exclusive leads."</p>
+      <div class="quote-who"><div class="avatar" style="background:linear-gradient(135deg,#2E6BFF,#7B5CFF)">MR</div><div><div class="quote-name">Marcus R.</div><div class="quote-role">Final expense · Texas</div></div></div>
+    </div>
+    <div class="quote reveal d2">
+      <div class="quote-stars">★★★★★</div>
+      <p>"The leads come in pre-qualified with age and coverage amount, so my calls actually start with a real conversation. My contact rate doubled."</p>
+      <div class="quote-who"><div class="avatar" style="background:linear-gradient(135deg,#FFB94A,#FF7A59)">DP</div><div><div class="quote-name">Danielle P.</div><div class="quote-role">Mortgage protection · Florida</div></div></div>
+    </div>
+    <div class="quote reveal d3">
+      <div class="quote-stars">★★★★★</div>
+      <p>"As an agency owner, the lead routing alone is worth it. My six agents each get a steady drip every morning and nobody fights over leads anymore."</p>
+      <div class="quote-who"><div class="avatar" style="background:linear-gradient(135deg,#2ED98A,#2E6BFF)">JC</div><div><div class="quote-name">James C.</div><div class="quote-role">Agency owner · Georgia</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section id="faq">
+  <div class="section-head reveal">
+    <h2>Questions agents always ask</h2>
+  </div>
+  <div class="faq reveal">
+    <div class="faq-item">
+      <button class="faq-q">Are these leads really exclusive?<span class="chev">+</span></button>
+      <div class="faq-a"><p>Yes. Each campaign runs under your own ad account or a dedicated campaign for you alone. Leads are delivered only to you and are never resold, recycled, or shared with another agent.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q">How much ad spend do I need?<span class="chev">+</span></button>
+      <div class="faq-a"><p>Most agents start at $500–$1,500 per month in ad spend, paid directly to Meta. At a typical $9–$18 cost per lead, that's roughly 30–150 leads per month depending on your market and product.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q">What products do these campaigns work for?<span class="chev">+</span></button>
+      <div class="faq-a"><p>Final expense, mortgage protection, term life, and IUL are the strongest performers on Meta. On our onboarding call we pick the product and audience that fits your licensing and commission structure.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q">How fast will I see leads?<span class="chev">+</span></button>
+      <div class="faq-a"><p>Campaigns typically go live within 48 hours of onboarding. Most agents see their first leads within 24 hours of launch, with flow stabilizing in the first week as Meta's algorithm optimizes.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q">Is there a contract?<span class="chev">+</span></button>
+      <div class="faq-a"><p>Month to month. I recommend committing to 90 days to let the campaign fully optimize, but you're never locked in — if it's not working for you, you can stop anytime.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CTA ================= -->
+<section id="book">
+  <div class="cta-band reveal">
+    <h2>Your next client is scrolling Facebook right now</h2>
+    <p>Book a free 15-minute strategy call. We'll map out your target market, budget, and expected lead volume — no pressure, no obligation.</p>
+    <div class="cta-form" id="ctaForm">
+      <input type="text" id="ctaName" placeholder="Your name" aria-label="Your name">
+      <input type="email" id="ctaEmail" placeholder="Email address" aria-label="Email address">
+      <button class="btn btn-gold" id="ctaBtn" type="button">Book my call</button>
+    </div>
+    <p class="cta-thanks" id="ctaThanks">✓ Thanks! Check your inbox — call details on the way.</p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <a class="logo" href="#top" style="font-size:1.1rem"><span class="logo-dot"></span>PolicyFlow</a>
+  <div class="foot-links">
+    <a href="#how">How it works</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#faq">FAQ</a>
+    <a href="#book">Contact</a>
+  </div>
+  <p>© 2026 PolicyFlow Leads · Not affiliated with Meta Platforms, Inc.</p>
+</footer>
+
+<script>
+/* ============ live lead feed ============ */
+const firstNames=['Linda','Robert','Maria','James','Patricia','David','Sandra','Michael','Carol','Thomas','Angela','Kevin','Donna','Brian','Teresa','Gary','Brenda','Steven','Gloria','Frank'];
+const lastInit=['M.','T.','R.','S.','W.','H.','B.','G.','C.','D.','L.','P.'];
+const states=['FL','TX','GA','NC','OH','PA','AZ','TN','MI','SC','AL','VA'];
+const products=['Final Expense','Mortgage Protection','Term Life','IUL','Whole Life'];
+const coverage=['$10k','$15k','$20k','$25k','$50k','$100k','$250k'];
+const colors=['linear-gradient(135deg,#2E6BFF,#7B5CFF)','linear-gradient(135deg,#FFB94A,#FF7A59)','linear-gradient(135deg,#2ED98A,#2E6BFF)','linear-gradient(135deg,#7B5CFF,#FF5C8A)'];
+const leadList=document.getElementById('leadList');
+const feedCount=document.getElementById('feedCount');
+let total=0;
+const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function rand(a){return a[Math.floor(Math.random()*a.length)]}
+function makeLead(){
+  const name=rand(firstNames), li=rand(lastInit);
+  const card=document.createElement('div');
+  card.className='lead-card';
+  card.innerHTML=`
+    <div class="avatar" style="background:${rand(colors)}">${name[0]}${li[0]}</div>
+    <div class="lead-info">
+      <div class="lead-name">${name} ${li}</div>
+      <div class="lead-meta">${rand(states)} · age ${45+Math.floor(Math.random()*30)} · ${rand(products)} · ${rand(coverage)}</div>
+    </div>
+    <span class="lead-tag">NEW LEAD</span>`;
+  leadList.prepend(card);
+  while(leadList.children.length>7) leadList.removeChild(leadList.lastChild);
+  total++;
+  feedCount.textContent='+'+total+' today';
+}
+for(let i=0;i<6;i++) makeLead();
+total=37+Math.floor(Math.random()*20);
+feedCount.textContent='+'+total+' today';
+if(!reduced){
+  (function loop(){
+    setTimeout(()=>{makeLead();loop()},2600+Math.random()*2600);
+  })();
+}
+
+/* ============ scroll reveals ============ */
+const io=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}});
+},{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+/* ============ count-up stats ============ */
+const counterIO=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(!e.isIntersecting)return;
+    counterIO.unobserve(e.target);
+    const target=+e.target.dataset.target;
+    if(reduced){e.target.textContent=target.toLocaleString();return}
+    const dur=1600,start=performance.now();
+    (function tick(now){
+      const p=Math.min((now-start)/dur,1);
+      const eased=1-Math.pow(1-p,3);
+      e.target.textContent=Math.round(target*eased).toLocaleString();
+      if(p<1)requestAnimationFrame(tick);
+    })(start);
+  });
+},{threshold:.6});
+document.querySelectorAll('.count').forEach(el=>counterIO.observe(el));
+
+/* ============ cursor glow on steps ============ */
+document.querySelectorAll('.step').forEach(step=>{
+  step.addEventListener('pointermove',e=>{
+    const r=step.getBoundingClientRect();
+    step.style.setProperty('--mx',(e.clientX-r.left)+'px');
+    step.style.setProperty('--my',(e.clientY-r.top)+'px');
+  });
+});
+
+/* ============ FAQ accordion ============ */
+document.querySelectorAll('.faq-q').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    const item=btn.parentElement,ans=item.querySelector('.faq-a'),open=item.classList.contains('open');
+    document.querySelectorAll('.faq-item.open').forEach(o=>{o.classList.remove('open');o.querySelector('.faq-a').style.maxHeight='0'});
+    if(!open){item.classList.add('open');ans.style.maxHeight=ans.scrollHeight+'px'}
+  });
+});
+
+/* ============ CTA form (demo only) ============ */
+document.getElementById('ctaBtn').addEventListener('click',()=>{
+  const n=document.getElementById('ctaName').value.trim();
+  const em=document.getElementById('ctaEmail').value.trim();
+  if(!n||!em){document.getElementById('ctaName').focus();return}
+  document.getElementById('ctaForm').style.display='none';
+  document.getElementById('ctaThanks').style.display='block';
+});
+</script>
+</body>
+</html>
